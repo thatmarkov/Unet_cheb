@@ -95,10 +95,16 @@ def FresnelPropagator(E0, ps, lambda0, z, device='cuda'):
     grid_sizey = ps * ny
 
     # Частотные координаты как тензоры на нужном устройстве
-    fx = torch.linspace(-(nx - 1) / 2 * (1 / grid_sizex),
-                        (nx - 1) / 2 * (1 / grid_sizex), nx, device=device)
-    fy = torch.linspace(-(ny - 1) / 2 * (1 / grid_sizey),
-                        (ny - 1) / 2 * (1 / grid_sizey), ny, device=device)
+    fx = torch.fft.fftshift(
+    torch.fft.fftfreq(nx, d=ps, device=device)
+    )
+
+    fy = torch.fft.fftshift(
+    torch.fft.fftfreq(ny, d=ps, device=device)
+    )
+
+    # Создаём двумерную сетку частотных координат.
+    # Сохраняем прежнее соглашение indexing='ij'.
     Fx, Fy = torch.meshgrid(fx, fy, indexing='ij')
 
     # Создаём мнимую единицу как тензор
