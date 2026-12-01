@@ -36,3 +36,4 @@ dataset/
 Thumbs.db
 
 *.pth
+/unet_architecture.tex
